@@ -1,19 +1,19 @@
 :root {
-  --bg-page: #fafafa;
+  --bg-page: #f8f9f6;
   --bg-surface: #ffffff;
-  --bg-mint: #f4fad8;
-  --bg-mint-deep: #e2fb6c;
-  --green-900: #5a7000;
-  --green-800: #8ead05;
-  --green-700: #aacd06;
-  --green-600: #b8da1a;
-  --gold: #00a0cd;
-  --gold-soft: #e6f7fc;
-  --text-main: #333333;
-  --text-muted: #666666;
-  --border: #e5ebd0;
-  --shadow-sm: 0 4px 20px rgba(170, 205, 6, 0.08);
-  --shadow-md: 0 14px 40px rgba(170, 205, 6, 0.14);
+  --bg-mint: #f1f5ee;
+  --bg-mint-deep: #e2e8df;
+  --green-900: #2e4c2e;
+  --green-800: #5e8e00;
+  --green-700: #84bd00;
+  --green-600: #6fa300;
+  --gold: #5e8e00;
+  --gold-soft: #eef5e0;
+  --text-main: #333a33;
+  --text-muted: #4a574a;
+  --border: #e2e8df;
+  --shadow-sm: 0 4px 20px rgba(46, 76, 46, 0.05);
+  --shadow-md: 0 14px 40px rgba(46, 76, 46, 0.1);
   --radius: 16px;
 }
 
@@ -744,7 +744,8 @@ h1, h2, h3, .serif {
 
 .slide-content p {
   font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  color: var(--text-muted);
+  color: #3b4d3b;
+  font-weight: 500;
 }
 
 .slider-dots {
@@ -793,7 +794,7 @@ h1, h2, h3, .serif {
 .slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 250, 216, 0.88) 45%, rgba(255, 255, 255, 0.12) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 246, 0.92) 48%, rgba(255, 255, 255, 0.18) 100%);
   z-index: 1;
 }
 
