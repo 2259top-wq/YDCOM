@@ -21,7 +21,10 @@
   </section>
 
   <section class="section">
-    <div class="container" id="newsContainer"></div>
+    <div class="container">
+      <div id="newsContainer"></div>
+      <div class="category-tabs" id="newsPagination" style="justify-content: center; margin-top: 28px;"></div>
+    </div>
   </section>
 
   <div id="siteFooter"></div>
@@ -30,30 +33,54 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const container = document.getElementById("newsContainer");
+      const pagination = document.getElementById("newsPagination");
       const news = window.YDACC_NEWS || [];
-      news.forEach((item) => {
-        const article = document.createElement("article");
-        article.className = "news-accordion-item";
-        article.innerHTML = `
-          <button class="news-accordion-trigger" aria-expanded="false">
-            <div style="text-align: left;">
-              ${item.date ? `<span style="display:inline-block; font-size:0.8rem; color:var(--gold); font-weight:600; margin-bottom:4px;">${item.date}</span>` : ""}
-              <h2>${item.title}</h2>
-              <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; font-weight:400;">${item.summary}</p>
-            </div>
-            <span class="news-accordion-icon">+</span>
-          </button>
-          <div class="news-accordion-body">${item.content}</div>
-        `;
-        const trigger = article.querySelector(".news-accordion-trigger");
-        const icon = article.querySelector(".news-accordion-icon");
-        trigger.addEventListener("click", () => {
-          const isOpen = article.classList.toggle("open");
-          trigger.setAttribute("aria-expanded", String(isOpen));
-          icon.textContent = isOpen ? "−" : "+";
+      const perPage = 4;
+      let currentPage = 1;
+      const totalPages = Math.max(1, Math.ceil(news.length / perPage));
+
+      const renderPage = (page) => {
+        currentPage = page;
+        container.innerHTML = "";
+        const slice = news.slice((page - 1) * perPage, page * perPage);
+        slice.forEach((item) => {
+          const article = document.createElement("article");
+          article.className = "news-accordion-item";
+          article.innerHTML = `
+            <button class="news-accordion-trigger" aria-expanded="false">
+              <div style="text-align: left;">
+                ${item.date ? `<span style="display:inline-block; font-size:0.8rem; color:var(--gold); font-weight:600; margin-bottom:4px;">${item.date}</span>` : ""}
+                <h2>${item.title}</h2>
+                <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; font-weight:400;">${item.summary}</p>
+              </div>
+              <span class="news-accordion-icon">+</span>
+            </button>
+            <div class="news-accordion-body">${item.content}</div>
+          `;
+          const trigger = article.querySelector(".news-accordion-trigger");
+          const icon = article.querySelector(".news-accordion-icon");
+          trigger.addEventListener("click", () => {
+            const isOpen = article.classList.toggle("open");
+            trigger.setAttribute("aria-expanded", String(isOpen));
+            icon.textContent = isOpen ? "−" : "+";
+          });
+          container.appendChild(article);
         });
-        container.appendChild(article);
-      });
+
+        pagination.innerHTML = "";
+        for (let p = 1; p <= totalPages; p++) {
+          const btn = document.createElement("button");
+          btn.className = "cat-tab" + (p === currentPage ? " active" : "");
+          btn.textContent = `第 ${p} 頁`;
+          btn.addEventListener("click", () => {
+            renderPage(p);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          pagination.appendChild(btn);
+        }
+      };
+
+      renderPage(1);
     });
   </script>
 </body>
