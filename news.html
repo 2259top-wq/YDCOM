@@ -31,13 +31,17 @@
     document.addEventListener("DOMContentLoaded", () => {
       const container = document.getElementById("newsContainer");
       const news = window.YDACC_NEWS || [];
-      news.forEach((item, idx) => {
+      news.forEach((item) => {
         const article = document.createElement("article");
-        article.className = "news-accordion-item" + (idx === 0 ? " open" : "");
+        article.className = "news-accordion-item";
         article.innerHTML = `
-          <button class="news-accordion-trigger" aria-expanded="${idx === 0 ? "true" : "false"}">
-            <h2>${item.title}</h2>
-            <span class="news-accordion-icon">${idx === 0 ? "−" : "+"}</span>
+          <button class="news-accordion-trigger" aria-expanded="false">
+            <div style="text-align: left;">
+              ${item.date ? `<span style="display:inline-block; font-size:0.8rem; color:var(--gold); font-weight:600; margin-bottom:4px;">${item.date}</span>` : ""}
+              <h2>${item.title}</h2>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; font-weight:400;">${item.summary}</p>
+            </div>
+            <span class="news-accordion-icon">+</span>
           </button>
           <div class="news-accordion-body">${item.content}</div>
         `;
