@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>服務項目 | 永登工商稅務記帳士事務所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="services">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-kicker">Services</span>
+      <h1>服務項目</h1>
+      <p>點選左側服務分類，即可於頁面中直接閱讀完整說明內容。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container services-layout">
+      <aside class="services-sidebar" id="servicesSidebar" aria-label="服務項目選單"></aside>
+      <main class="service-detail-box" id="serviceDetailBox">
+        <span class="card-badge" id="detailBadge"></span>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-content" id="detailContent"></div>
+      </main>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script src="layout.js"></script>
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const services = window.YDACC_SERVICES || [];
+      const sidebar = document.getElementById("servicesSidebar");
+      const badge = document.getElementById("detailBadge");
+      const title = document.getElementById("detailTitle");
+      const content = document.getElementById("detailContent");
+
+      const showService = (idx) => {
+        const svc = services[idx];
+        if (!svc) return;
+        badge.textContent = svc.categoryLabel;
+        title.textContent = svc.title;
+        content.textContent = svc.content;
+        sidebar.querySelectorAll(".sidebar-btn").forEach((b, i) => {
+          b.classList.toggle("active", i === idx);
+        });
+      };
+
+      services.forEach((svc, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "sidebar-btn";
+        btn.textContent = svc.title;
+        btn.addEventListener("click", () => showService(idx));
+        sidebar.appendChild(btn);
+      });
+
+      if (services.length) showService(0);
+    });
+  </script>
+</body>
+</html>

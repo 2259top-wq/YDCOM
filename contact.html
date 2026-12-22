@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聯絡我們 | 永登工商稅務記帳士事務所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="contact">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-kicker">Contact Us</span>
+      <h1>歡迎來電免費諮詢</h1>
+      <p>國家考試合格記帳士，提供親切、迅速、誠信負責的工商稅務諮詢。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="card-badge">服務專線</span>
+          <h3>0935-055856（張小姐）</h3>
+          <p>歡迎直接來電洽詢公司設立、代客記帳、節稅規劃或數位轉型服務。</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">事務所地址</span>
+          <h3>新北市泰山區明志路三段116巷2號3樓</h3>
+          <p>永登工商稅務記帳士事務所，期待成為您企業成長的最佳夥伴。</p>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <h2 style="margin-bottom: 18px; color: var(--green-900);">線上預約諮詢</h2>
+        <div class="form-group">
+          <label for="name">您的稱呼 *</label>
+          <input type="text" id="name" required placeholder="例如：王先生 / 陳小姐" />
+        </div>
+        <div class="form-group">
+          <label for="phone">聯絡電話 *</label>
+          <input type="tel" id="phone" required placeholder="例如：0912-345678" />
+        </div>
+        <div class="form-group">
+          <label for="topic">諮詢項目</label>
+          <select id="topic">
+            <option>公司／行號設立登記</option>
+            <option>代客記帳與報稅</option>
+            <option>節稅規劃諮詢</option>
+            <option>企業 AI 化數位轉型</option>
+            <option>其他工商稅務問題</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">問題簡述</label>
+          <textarea id="message" rows="4" placeholder="請簡述您的需求..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">送出諮詢需求</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script src="layout.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      document.getElementById("formFeedback").textContent =
+        `感謝 ${name || "您"} 的預約！如需即時協助，歡迎直接撥打 0935-055856 洽張小姐。`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

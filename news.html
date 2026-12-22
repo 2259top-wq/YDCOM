@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>最新消息 | 永登工商稅務記帳士事務所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="news">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-kicker">Tax &amp; News</span>
+      <h1>最新消息</h1>
+      <p>即時整理重要稅務法規與申報提醒，協助企業合規節稅。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" id="newsContainer"></div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script src="layout.js"></script>
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("newsContainer");
+      const news = window.YDACC_NEWS || [];
+      news.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "news-article";
+        article.innerHTML = `
+          <span class="card-badge">最新稅務消息</span>
+          <h2>${item.title}</h2>
+          <div class="detail-content">${item.content}</div>
+        `;
+        container.appendChild(article);
+      });
+    });
+  </script>
+</body>
+</html>
