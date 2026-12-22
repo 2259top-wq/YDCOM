@@ -31,14 +31,23 @@
     document.addEventListener("DOMContentLoaded", () => {
       const container = document.getElementById("newsContainer");
       const news = window.YDACC_NEWS || [];
-      news.forEach((item) => {
+      news.forEach((item, idx) => {
         const article = document.createElement("article");
-        article.className = "news-article";
+        article.className = "news-accordion-item" + (idx === 0 ? " open" : "");
         article.innerHTML = `
-          <span class="card-badge">最新稅務消息</span>
-          <h2>${item.title}</h2>
-          <div class="detail-content">${item.content}</div>
+          <button class="news-accordion-trigger" aria-expanded="${idx === 0 ? "true" : "false"}">
+            <h2>${item.title}</h2>
+            <span class="news-accordion-icon">${idx === 0 ? "−" : "+"}</span>
+          </button>
+          <div class="news-accordion-body">${item.content}</div>
         `;
+        const trigger = article.querySelector(".news-accordion-trigger");
+        const icon = article.querySelector(".news-accordion-icon");
+        trigger.addEventListener("click", () => {
+          const isOpen = article.classList.toggle("open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+          icon.textContent = isOpen ? "−" : "+";
+        });
         container.appendChild(article);
       });
     });

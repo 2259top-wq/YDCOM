@@ -1,20 +1,20 @@
 :root {
-  --bg-page: #f8f9f6;
+  --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-mint: #f1f5ee;
-  --bg-mint-deep: #e2e8df;
-  --green-900: #2e4c2e;
-  --green-800: #5e8e00;
-  --green-700: #84bd00;
-  --green-600: #6fa300;
-  --gold: #5e8e00;
-  --gold-soft: #eef5e0;
-  --text-main: #333a33;
-  --text-muted: #4a574a;
-  --border: #e2e8df;
-  --shadow-sm: 0 4px 20px rgba(46, 76, 46, 0.05);
-  --shadow-md: 0 14px 40px rgba(46, 76, 46, 0.1);
-  --radius: 16px;
+  --bg-mint: #f4f8f5;
+  --bg-mint-deep: #e6efe9;
+  --green-900: #1f4a33;
+  --green-800: #1f4a33;
+  --green-700: #2a6043;
+  --green-600: #aacd06;
+  --gold: #0b6e8c;
+  --gold-soft: #eef5f7;
+  --text-main: #243029;
+  --text-muted: #526158;
+  --border: #dce6df;
+  --shadow-sm: 0 4px 18px rgba(31, 74, 51, 0.05);
+  --shadow-md: 0 12px 32px rgba(31, 74, 51, 0.08);
+  --radius: 12px;
 }
 
 * {
@@ -27,7 +27,8 @@ body {
   font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.75;
+  font-size: 17px;
+  line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -900,9 +901,68 @@ h1, h2, h3, .serif {
 
 /* CTA Banner */
 .cta-banner {
-  background: linear-gradient(120deg, var(--bg-mint) 0%, #e6f7fc 100%);
+  background: var(--bg-mint);
   border-top: 1px solid var(--border);
-  padding: 48px 0;
+  padding: 52px 0;
+}
+
+/* Unified Photo Tone & News Accordion */
+.card-img,
+.about-photo,
+.slide-img {
+  filter: saturate(0.92) contrast(1.03);
+}
+
+.news-accordion-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.news-accordion-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 24px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.news-accordion-trigger h2 {
+  font-size: 1.15rem;
+  color: var(--green-900);
+  margin: 0;
+}
+
+.news-accordion-icon {
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.news-accordion-body {
+  display: none;
+  padding: 0 24px 22px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  white-space: pre-line;
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.news-accordion-item.open .news-accordion-body {
+  display: block;
 }
 
 .cta-inner {
