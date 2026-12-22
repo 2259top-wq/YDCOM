@@ -939,3 +939,37 @@ h1, h2, h3, .serif {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Services 2-Level Category Tabs */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.cat-tab {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cat-tab:hover {
+  background: var(--bg-mint);
+  color: var(--green-900);
+}
+
+.cat-tab.active {
+  background: var(--green-800);
+  color: #fff;
+  border-color: var(--green-800);
+  box-shadow: var(--shadow-sm);
+}

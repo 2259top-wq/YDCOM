@@ -16,19 +16,29 @@
     <div class="container">
       <span class="page-kicker">Services</span>
       <h1>服務項目</h1>
-      <p>點選左側服務分類，即可於頁面中直接閱讀完整說明內容。</p>
+      <p>請先選擇上方服務大類，再點選左側細項，即可閱讀完整說明內容。</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container services-layout">
-      <aside class="services-sidebar" id="servicesSidebar" aria-label="服務項目選單"></aside>
-      <main class="service-detail-box" id="serviceDetailBox">
-        <img id="detailImg" src="images/service-tax.jpg" alt="服務項目示意圖" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border);" />
-        <span class="card-badge" id="detailBadge"></span>
-        <h2 id="detailTitle"></h2>
-        <div class="detail-content" id="detailContent"></div>
-      </main>
+    <div class="container">
+      <!-- 第一層：三大服務分類 -->
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="服務大類">
+        <button class="cat-tab active" data-cat="registration" role="tab" aria-selected="true">工商登記（4 項）</button>
+        <button class="cat-tab" data-cat="tax" role="tab" aria-selected="false">稅務與記帳（5 項）</button>
+        <button class="cat-tab" data-cat="advisory" role="tab" aria-selected="false">節稅與數位轉型（3 項）</button>
+      </div>
+
+      <!-- 第二層：左側子項目 + 右側內容 -->
+      <div class="services-layout">
+        <aside class="services-sidebar" id="servicesSidebar" aria-label="服務細項選單"></aside>
+        <main class="service-detail-box" id="serviceDetailBox">
+          <img id="detailImg" src="images/banner-3.jpg" alt="服務項目示意圖" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border);" />
+          <span class="card-badge" id="detailBadge"></span>
+          <h2 id="detailTitle"></h2>
+          <div class="detail-content" id="detailContent"></div>
+        </main>
+      </div>
     </div>
   </section>
 
@@ -38,31 +48,56 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const services = window.YDACC_SERVICES || [];
+      const catTabs = document.querySelectorAll(".cat-tab");
       const sidebar = document.getElementById("servicesSidebar");
+      const detailImg = document.getElementById("detailImg");
       const badge = document.getElementById("detailBadge");
       const title = document.getElementById("detailTitle");
       const content = document.getElementById("detailContent");
 
-      const showService = (idx) => {
-        const svc = services[idx];
+      const catImages = {
+        registration: "images/banner-3.jpg",
+        tax: "images/service-tax.jpg",
+        advisory: "images/service-ai.jpg"
+      };
+
+      const showService = (svc, activeBtn) => {
         if (!svc) return;
+        detailImg.src = catImages[svc.category] || "images/service-tax.jpg";
         badge.textContent = svc.categoryLabel;
         title.textContent = svc.title;
         content.textContent = svc.content;
-        sidebar.querySelectorAll(".sidebar-btn").forEach((b, i) => {
-          b.classList.toggle("active", i === idx);
+        sidebar.querySelectorAll(".sidebar-btn").forEach((b) => {
+          b.classList.toggle("active", b === activeBtn);
         });
       };
 
-      services.forEach((svc, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "sidebar-btn";
-        btn.textContent = svc.title;
-        btn.addEventListener("click", () => showService(idx));
-        sidebar.appendChild(btn);
+      const renderCategory = (catKey) => {
+        const filtered = services.filter((s) => s.category === catKey);
+        sidebar.innerHTML = "";
+        filtered.forEach((svc, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "sidebar-btn" + (idx === 0 ? " active" : "");
+          btn.textContent = svc.title;
+          btn.addEventListener("click", () => showService(svc, btn));
+          sidebar.appendChild(btn);
+          if (idx === 0) showService(svc, btn);
+        });
+      };
+
+      catTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          catTabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          renderCategory(tab.dataset.cat);
+        });
       });
 
-      if (services.length) showService(0);
+      renderCategory("registration");
     });
   </script>
 </body>
