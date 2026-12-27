@@ -521,7 +521,38 @@ footer .foot-line svg{width:19px;height:19px}
   .svc-row,.btn-primary,.news-item .arrow{transition:none}
 }
 </style>
-</head>
+
+<style id="dx-layer">
+#dx-progress{position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;transform:scaleX(0);z-index:9999;background:var(--dx-accent,#0e7c86)}
+.dx-rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.2,1),transform .7s cubic-bezier(.22,.61,.2,1)}
+.dx-rv.dx-in{opacity:1;transform:none}
+.dx-marquee{overflow:hidden;white-space:nowrap;padding:14px 0;border-top:1px solid var(--dx-line,#ddd);border-bottom:1px solid var(--dx-line,#ddd)}
+.dx-marquee-track{display:inline-block;animation:dx-scroll 30s linear infinite}
+.dx-marquee:hover .dx-marquee-track{animation-play-state:paused}
+.dx-marquee span{margin:0 26px;font-weight:700;letter-spacing:.08em;font-size:15px}
+@keyframes dx-scroll{to{transform:translateX(-50%)}}
+a,button{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+.card,[class*="-card"]{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+@media (prefers-reduced-motion:reduce){.dx-rv{opacity:1;transform:none;transition:none}.dx-marquee-track{animation:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style id="dx-theme">
+/* 武器庫：Deloitte × Stripe 專業信任風（保留輕藍輕綠陽光配色） */
+:root{--dx-accent:#1479b8;--dx-line:#dceeeF;--radius:16px}
+h1{font-size:clamp(36px,5.4vw,60px)!important;line-height:1.24!important;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,40px)!important}
+.accent{color:#0a8447;box-shadow:inset 0 -0.34em 0 #f8fdcf}
+.eyebrow{letter-spacing:.24em;font-weight:800;color:#0f669e!important}
+.hero-photo img,.hero img{border-radius:20px;box-shadow:0 26px 60px rgba(15,102,158,.20)}
+.stats .stat{background:#fff;border:1px solid #dceeeF;border-top:4px solid #e9c46a;border-radius:14px;padding:20px 16px;box-shadow:0 10px 30px rgba(34,49,61,.07)}
+.stats .stat:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(34,49,61,.13)}
+.btn-line,.head-cta{position:relative;overflow:hidden}
+.btn-line::after,.head-cta::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-20deg);transition:left .6s ease}
+.btn-line:hover::after,.head-cta:hover::after{left:130%}
+a:hover{color:#0a8447}
+.dx-marquee{color:#5f707a;background:#e9f8f8}
+section{padding-top:clamp(52px,7.5vw,92px);padding-bottom:clamp(52px,7.5vw,92px)}
+</style></head>
 <body>
 
 <header class="site" id="siteHeader">
@@ -599,7 +630,7 @@ footer .foot-line svg{width:19px;height:19px}
         <a class="svc-row" href="#/ai" data-nav="ai"><span class="no num">06</span><h3>AI 智慧經營</h3><p>雲端帳務、無紙化與智慧提醒，逐步導入中——科技幫忙，人做判斷。</p><span class="arrow">→</span></a>
       </div>
     </div>
-  </section>
+  </section><div class="dx-marquee" aria-hidden="true"><div class="dx-marquee-track"><span>公司設立</span><span aria-hidden='true'>·</span><span>代客記帳</span><span aria-hidden='true'>·</span><span>節稅規劃</span><span aria-hidden='true'>·</span><span>稅務申報</span><span aria-hidden='true'>·</span><span>薪資作業</span><span aria-hidden='true'>·</span><span>工商登記</span><span aria-hidden='true'>·</span><span>財務健檢</span><span aria-hidden='true'>·</span><span>記帳士諮詢</span><span aria-hidden='true'>·</span></div></div>
 
   <section class="alt">
     <div class="wrap">
@@ -1206,6 +1237,47 @@ document.documentElement.classList.add('js');
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){lineDialog.close();}
   });}
 
+})();
+</script>
+
+<script>
+(function(){
+ var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // 捲動進度條
+ var bar=document.createElement('div');bar.id='dx-progress';document.body.appendChild(bar);
+ addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);bar.style.transform='scaleX('+p+')';},{passive:true});
+ // 進場動畫：自動標記區塊與卡片
+ var sel='section,.card,[class*="-card"],.stat,.quick a,.chips>*';
+ var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.dx-marquee')});
+ els.forEach(function(e,i){e.classList.add('dx-rv');e.style.transitionDelay=((i%4)*70)+'ms';});
+ if(reduced||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('dx-in')});}
+ else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('dx-in');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(function(e){io.observe(e)});}
+ // 數字計數
+ function count(el){
+   var m=el.textContent.trim().match(/^([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;
+   var target=parseFloat(m[1].replace(/,/g,'')),suffix=m[2]||'',dec=(m[1].split('.')[1]||'').length;
+   if(reduced||target===0)return;var t0=null;
+   function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);var e=1-Math.pow(1-p,3);
+     el.textContent=(target*e).toLocaleString('zh-TW',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suffix;
+     if(p<1)requestAnimationFrame(step);}
+   requestAnimationFrame(step);
+ }
+ var nums=[].slice.call(document.querySelectorAll('.stat strong,.stat .num,.num,strong')).filter(function(e){
+   return e.children.length===0&&/^[\d,]+(\.\d+)?\s*(%|\+|萬|小時|天|分|家|項|倍)?$/.test(e.textContent.trim());});
+ if('IntersectionObserver' in window&&!reduced){var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){count(en.target);io2.unobserve(en.target);}})},{threshold:.5});
+ nums.forEach(function(e){io2.observe(e)});}
+ // 卡片傾斜（桌機）
+ if(matchMedia('(hover:hover)').matches&&!reduced){
+  document.querySelectorAll('.card,[class*="-card"]').forEach(function(c){
+   c.addEventListener('mousemove',function(ev){var r=c.getBoundingClientRect();
+     var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+     c.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*5)+'deg) translateY(-4px)';});
+   c.addEventListener('mouseleave',function(){c.style.transform='';});
+  });
+ }
+ // 跑馬燈無縫複製
+ document.querySelectorAll('.dx-marquee-track').forEach(function(t){t.innerHTML+=t.innerHTML;});
 })();
 </script>
 </body>
